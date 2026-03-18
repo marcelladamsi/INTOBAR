@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woogles.io‑style Flash Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Woogles.io Flash Challenge</h1>
+    <p class="subtitle">Multiplayer: take turns matching pairs before time runs out.</p>
+  </header>
+
+  <main>
+    <section class="row">
+      <div class="panel" id="infoPanel">
+        <div class="playerScores" id="playerList">
+          <!-- player score rows injected here -->
+        </div>
+        <div><strong>Level:</strong> <span id="level">1</span></div>
+        <div><strong>Time:</strong> <span id="timer">00:30</span></div>
+        <div class="turnIndicator">Current: <span id="currentPlayer">Player 1</span></div>
+        <div class="turnIndicator">Players: <span id="opponentName">—</span></div>
+      </div>
+      <div class="panel" id="controls">
+        <div class="playerName">
+          <label for="playerNameInput">Your name</label>
+          <input id="playerNameInput" type="text" placeholder="Player1" value="Player" maxlength="16" />
+        </div>
+        <div class="playerCount">
+          <label for="playerCountSelect">Players</label>
+          <select id="playerCountSelect">
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <button id="startBtn">Start (Local)</button>
+        <button id="onlineBtn">Play Online</button>
+        <button id="restartBtn" disabled>Restart</button>
+        <label class="toggle">
+          <input type="checkbox" id="soundToggle" checked />
+          <span class="slider"></span>
+          <span class="label">Sound</span>
+        </label>
+        <div class="onlineStatus" id="onlineStatus">Offline</div>
+      </div>
+    </section>
+
+    <section id="gameArea" class="grid" aria-label="Game board">
+      <!-- cards injected here -->
+    </section>
+
+    <section id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay__content">
+        <h2 id="overlayTitle">Ready?</h2>
+        <p id="overlayText">Tap Start to begin the challenge.</p>
+
+        <div id="matchSetup" class="matchSetup hidden">
+          <input id="roomCodeInput" type="text" placeholder="Room code" maxlength="6" />
+          <div class="matchSetupActions">
+            <button id="createRoomBtn">Create Room</button>
+            <button id="joinRoomBtn">Join Room</button>
+          </div>
+          <button id="refreshLobbyBtn" class="secondary">Refresh lobby</button>
+          <div id="lobbyList" class="lobbyList hidden"></div>
+          <button id="cancelMatchBtn" class="secondary hidden">Cancel</button>
+        </div>
+
+        <div id="readyStatus" class="readyStatus hidden">
+          <div><strong>Players ready:</strong> <span id="readyCount">0</span>/<span id="readyTotal">0</span></div>
+          <div id="readyList" class="readyList"></div>
+        </div>
+        <button id="readyBtn" class="hidden">Ready</button>
+        <button id="overlayBtn">Play</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML/CSS/JS • Touch + mouse support • Simple high-score tracking</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>

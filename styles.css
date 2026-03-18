@@ -1,0 +1,473 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0f1a;
+  --panel: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.05);
+  --accent: #22d3ee;
+  --accent2: #a855f7;
+  --text: #e6edf9;
+  --muted: rgba(230, 237, 249, 0.7);
+  --danger: #ff4d4d;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #1b2a4f 0%, #070a10 80%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 980px;
+  margin-bottom: 1.5rem;
+}
+
+.panel {
+  flex: 1 1 240px;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+  min-width: 220px;
+}
+
+#infoPanel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.playerScores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.playerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.playerRow.active {
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.14);
+}
+
+.playerRow span {
+  font-weight: 600;
+}
+
+.turnIndicator {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.turnIndicator span {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#opponentName {
+  display: inline-block;
+  min-width: 78px;
+}
+
+#controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.playerName {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.playerName input {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  width: 160px;
+}
+
+.playerCount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.playerCount select {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  width: 104px;
+}
+
+.readyList {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.readyRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.playerName label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.onlineStatus {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  width: 100%;
+  text-align: center;
+}
+
+.onlineStatus.online {
+  color: var(--accent);
+}
+
+.onlineStatus.error {
+  color: var(--danger);
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  color: #070a10;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  width: 42px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--text);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+input:checked + .slider {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+.grid {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  justify-items: center;
+  padding: 0 0.25rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1 / 1;
+  perspective: 800px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.card__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.4);
+}
+
+.card.flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.card__face--front {
+  background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.45), rgba(168, 85, 247, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.75rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.card__face--back {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card__face--back::before {
+  content: "?";
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 3.2rem;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 26, 0.83);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  z-index: 10;
+}
+
+.overlay__content {
+  background: rgba(20, 34, 62, 0.95);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55);
+}
+
+.overlay h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.overlay p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.overlay button {
+  width: 100%;
+}
+
+.matchSetup {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.lobbyList {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 0.75rem;
+  max-height: 180px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lobbyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lobbyItem:last-child {
+  border-bottom: none;
+}
+
+.lobbyItem span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lobbyItem button {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.matchSetup input {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.matchSetupActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.matchSetup button {
+  flex: 1 1 120px;
+}
+
+#cancelMatchBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--muted);
+}
+
+#cancelMatchBtn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.readyStatus {
+  text-align: left;
+  margin: 1rem 0 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.readyStatus.hidden {
+  display: none;
+}
+
+.readyStatus span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#readyBtn {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: 980px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  #infoPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
